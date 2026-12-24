@@ -1,0 +1,10 @@
+{
+ "_comment": "Extra folders whose images may be attached to a generator as references (tools/art/concept_gen.py). A reference is SENT TO OPENAI, so only the developer adds or dates an entry. An entry with an empty \"approved\" approves nothing. Generator output under art/concepts/ and reports/concepts/ needs no entry.",
+ "roots": [
+  {
+   "path": "frontend/public/assets/portraits",
+   "approved": "2026-12-24",
+   "note": "The shipped dialogue portraits, as style references for missing emotions (Gorran has 2 of 8). They are already public in this repo. Approved by the developer on 2026-12-24 (board decision art-ref-portraits)."
+  }
+ ]
+}

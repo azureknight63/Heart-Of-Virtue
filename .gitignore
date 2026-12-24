@@ -98,3 +98,14 @@ tools/_prompt_dump/
 .gstack/
 .agent/instructions.md
 .claude/settings.json
+
+# Asset pipelines (docs/art/pipeline.md, docs/audio/): generated candidates stay out of the repo until picked
+reports/
+# Sample originals: this repo is public, so licensed originals are never committed (only CC0 Kenney files are)
+audio/sfx_src/*
+!audio/sfx_src/kenney/
+
+
+# lock files of the art tools
+.concept.lock
+.promote.lock

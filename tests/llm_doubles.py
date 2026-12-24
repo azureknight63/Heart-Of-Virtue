@@ -626,6 +626,14 @@ _NON_SECRET_GROUPS = (
         ("HOV_ADMIN_USER_IDS", "HOV_ANALYTICS_ENABLED"),
     ),
     (
+        "Local paths for the asset pipeline tools (tools/art, tools/audio, "
+        "tools/board): the Codex CLI binary, the folder holding the music "
+        "wrapper's own virtualenv, and the review board's folder. None is "
+        "read by the game or the API. The Gemini key that wrapper uses is "
+        "deliberately not a name this repo reads at all.",
+        ("HOV_AUDIO_TOOLS", "HOV_BOARD_DIR", "HOV_CODEX_BIN"),
+    ),
+    (
         "Numeric tuning for the provider digest and the Mynx fallback.",
         ("LLM_SATURATION_CUTOFF", "MYNX_FALLBACK_DELAY"),
     ),

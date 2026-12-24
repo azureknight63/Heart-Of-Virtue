@@ -1,0 +1,85 @@
+{
+ "_comment": "Pilot family, synth only (docs/audio/sfx-pipeline.md). Three sounds the game does not have yet, as candidates for the developer to audition; none is installed. Schema: tools/audio/sfx_render.py. Times s, pitches Hz, gains dB. Tiers come from data/sfx/config.json. Every cue has three takes: take 0 is the recipe as written, takes 1 and 2 are designed siblings placed clearly apart (one lower and heavier, one higher and lighter) so there is a real choice. The web client plays one file per cue, so pick one take and install it with sfx_render.py --install CUE --take N. No SNES pass: these are physical sounds for a text RPG, not console-era flavour.",
+ "family": "pilot",
+ "kit": {
+  "_comment": "Mode ratios of struck metal. coin: a small free disc (bright, close-spaced upper modes). iron: a struck iron bar or latch (wider spaced, duller).",
+  "coin": [1.0, 1.47, 2.09, 2.56, 3.71],
+  "iron": [1.0, 2.31, 3.9, 5.2],
+  "templates": {
+   "_comment": "clink: one coin striking another: a tiny contact click and a short ring. wood_knock: wood meeting wood: a low thump with a short band of noise.",
+   "clink": [
+    {"type": "noise", "start": 0.0, "dur": 0.008, "filter": {"type": "hp", "f0": 5000, "q": 0.7}, "env": {"decay": 0.002, "a": 0.0002}, "gain_db": -10},
+    {"type": "partials", "start": 0.0, "dur": 0.4, "f0": 2350, "ratios": "@coin", "decays": [0.11, 0.08, 0.06, 0.04, 0.03], "env": {"decay": 0.4, "a": 0.0003}, "gain_db": 0}
+   ],
+   "wood_knock": [
+    {"type": "tone", "wave": "sine", "start": 0.0, "dur": 0.12, "f0": 170, "f1": 85, "curve": 0.6, "env": {"decay": 0.035, "a": 0.001}, "drive": 1.5, "gain_db": 0},
+    {"type": "noise", "start": 0.0, "dur": 0.06, "filter": {"type": "bp", "f0": 520, "f1": 300, "q": 1.2}, "env": {"decay": 0.016, "a": 0.0005}, "gain_db": -3}
+   ]
+  }
+ },
+ "cues": {
+  "coin_gain": {
+   "_comment": "Tier 3: gold added to the purse (loot, a sale, a reward). Three coins landing on each other in quick succession: the second is the brightest, the third settles lower and quieter. Short, so several can follow each other. Take 1 is a heavier purse (lower, a little slower), take 2 small change (higher, quicker).",
+   "variations": {
+    "seeds": [7101],
+    "pitch_semi": 0,
+    "dur_pct": 0,
+    "siblings": [
+     {"take": 1, "seed": 7102, "pitch_semi": -3.0, "dur_pct": 12, "jitter": {"gain_db": 3, "filter_pct": 15, "decay_pct": 35}},
+     {"take": 2, "seed": 7103, "pitch_semi": 2.5, "dur_pct": -10, "jitter": {"gain_db": 3, "filter_pct": 15, "decay_pct": 35}}
+    ]
+   },
+   "snes": null,
+   "layers": [
+    {"use": "clink", "offset": 0.0, "pitch_mul": 1.0, "gain_db": -2},
+    {"use": "clink", "offset": 0.072, "pitch_mul": 1.335, "gain_db": 0},
+    {"use": "clink", "offset": 0.155, "pitch_mul": 1.189, "gain_db": -7}
+   ]
+  },
+  "chest_open": {
+   "_comment": "Tier 3: a wooden chest is opened. An iron latch flicks up, the lid's hinge creaks as it lifts (a stick-slip pulse train that speeds up, ringing two resonances of a small wooden box), and the lid knocks against its stop. Take 1 is a bigger, older chest (lower, slower), take 2 a small coffer (higher, quicker).",
+   "variations": {
+    "seeds": [7201],
+    "pitch_semi": 0,
+    "dur_pct": 0,
+    "siblings": [
+     {"take": 1, "seed": 7202, "pitch_semi": -3.0, "dur_pct": 15, "jitter": {"gain_db": 3, "filter_pct": 12, "decay_pct": 30}},
+     {"take": 2, "seed": 7203, "pitch_semi": 3.0, "dur_pct": -12, "jitter": {"gain_db": 3, "filter_pct": 12, "decay_pct": 30}}
+    ]
+   },
+   "snes": null,
+   "layers": [
+    {"type": "noise", "start": 0.0, "dur": 0.012, "filter": {"type": "hp", "f0": 3200, "q": 0.7}, "env": {"decay": 0.003, "a": 0.0002}, "gain_db": -8},
+    {"type": "partials", "start": 0.0, "dur": 0.14, "f0": 1650, "ratios": "@iron", "decays": [0.03, 0.02, 0.013, 0.009], "env": {"decay": 0.15, "a": 0.0003}, "gain_db": -3},
+    {"use": "wood_knock", "offset": 0.004, "pitch_mul": 1.1, "gain_db": -7},
+    {"type": "tone", "wave": "square", "duty": 0.07, "start": 0.1, "dur": 0.4, "f0": 26, "f1": 74, "curve": 0.8, "vib": [5.5, 1.6, 0.5], "filter": {"type": "bp", "f0": 1250, "f1": 1600, "q": 5.0, "track": true}, "env": {"a": 0.03, "d": 0.1, "s": 0.7, "r": 0.1}, "gain_db": 4},
+    {"type": "tone", "wave": "square", "duty": 0.07, "start": 0.1, "dur": 0.4, "f0": 26, "f1": 74, "curve": 0.8, "vib": [5.5, 1.6, 0.5], "filter": {"type": "bp", "f0": 2900, "f1": 3400, "q": 6.0, "track": true}, "env": {"a": 0.03, "d": 0.1, "s": 0.6, "r": 0.1}, "gain_db": -2},
+    {"type": "noise", "start": 0.1, "dur": 0.4, "filter": {"type": "bp", "f0": 700, "f1": 1100, "q": 0.8}, "env": {"a": 0.05, "d": 0.1, "s": 0.6, "r": 0.15}, "gain_db": -24},
+    {"use": "wood_knock", "offset": 0.5, "pitch_mul": 0.9, "gain_db": -1}
+   ]
+  },
+  "door_open": {
+   "_comment": "Tier 3: a heavy wooden door is opened (entering a building or a new room). The iron latch lifts with a clack, the hinges groan as the door swings (a slower, lower stick-slip than the chest, with a faint high squeak of the hinge pin), and the door comes to rest with a soft low thud. Take 1 is a great oak door (lower, longer), take 2 a light inner door (higher, shorter).",
+   "variations": {
+    "seeds": [7301],
+    "pitch_semi": 0,
+    "dur_pct": 0,
+    "siblings": [
+     {"take": 1, "seed": 7302, "pitch_semi": -3.0, "dur_pct": 18, "jitter": {"gain_db": 3, "filter_pct": 12, "decay_pct": 30}},
+     {"take": 2, "seed": 7303, "pitch_semi": 3.0, "dur_pct": -15, "jitter": {"gain_db": 3, "filter_pct": 12, "decay_pct": 30}}
+    ]
+   },
+   "snes": null,
+   "layers": [
+    {"type": "noise", "start": 0.0, "dur": 0.015, "filter": {"type": "hp", "f0": 2200, "q": 0.7}, "env": {"decay": 0.004, "a": 0.0002}, "gain_db": -8},
+    {"type": "partials", "start": 0.0, "dur": 0.2, "f0": 640, "ratios": "@iron", "decays": [0.05, 0.032, 0.02, 0.012], "env": {"decay": 0.2, "a": 0.0003}, "gain_db": -1},
+    {"use": "wood_knock", "offset": 0.004, "pitch_mul": 0.8, "gain_db": -5},
+    {"type": "tone", "wave": "square", "duty": 0.06, "start": 0.14, "dur": 0.72, "f0": 17, "f1": 46, "curve": 0.7, "vib": [3.7, 2.2, 0.8], "filter": {"type": "bp", "f0": 520, "f1": 690, "q": 4.5, "track": true}, "env": {"a": 0.06, "d": 0.2, "s": 0.75, "r": 0.2}, "gain_db": 5},
+    {"type": "tone", "wave": "square", "duty": 0.06, "start": 0.14, "dur": 0.72, "f0": 17, "f1": 46, "curve": 0.7, "vib": [3.7, 2.2, 0.8], "filter": {"type": "bp", "f0": 1300, "f1": 1550, "q": 6.0, "track": true}, "env": {"a": 0.06, "d": 0.2, "s": 0.6, "r": 0.2}, "gain_db": 0},
+    {"type": "tone", "wave": "sine", "start": 0.3, "dur": 0.4, "f0": 2150, "f1": 2600, "curve": 1.5, "vib": [3.7, 0.9, 0.3], "am": [41, 0.8], "env": {"a": 0.08, "d": 0.12, "s": 0.4, "r": 0.15}, "gain_db": -22},
+    {"type": "noise", "start": 0.14, "dur": 0.72, "filter": {"type": "bp", "f0": 320, "f1": 480, "q": 0.8}, "env": {"a": 0.08, "d": 0.2, "s": 0.6, "r": 0.25}, "gain_db": -22},
+    {"use": "wood_knock", "offset": 0.88, "pitch_mul": 0.62, "gain_db": 0}
+   ]
+  }
+ }
+}

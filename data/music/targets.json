@@ -1,0 +1,14 @@
+{
+ "status": "confirmed by the developer on 2026-12-24 (board decision music-targets)",
+ "loudness_lufs": -14.0,
+ "loudness_tolerance_lu": 1.0,
+ "true_peak_dbtp": -1.0,
+ "band_cut": null,
+ "notes": {
+  "loudness_lufs": "confirmed by the developer on 2026-12-24: -14 LUFS integrated. The 11 MP3s that BGM_MAP played before this (median -12.03 LUFS, measured 2026-12-20) are louder; they are remastered only when the developer asks",
+  "loudness_tolerance_lu": "allowed distance from loudness_lufs, for the mastered WAV and for the installed MP3; carried over from Metal Clash",
+  "true_peak_dbtp": "confirmed by the developer on 2026-12-24: cap -1 dBTP. There is no limiter, so a render that cannot reach the loudness under the cap is refused",
+  "band_cut": "none. To cut a band before the level is set: {\"lo_hz\": 1200, \"hi_hz\": 4000, \"cut_db\": 3}",
+  "table": "docs/audio/music-pipeline.md, 'Measured: the music the game ships'"
+ }
+}
