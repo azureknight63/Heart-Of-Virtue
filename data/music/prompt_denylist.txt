@@ -1,0 +1,90 @@
+# Names a music prompt may not contain (tools/audio/music_gen.py check).
+# Rule: text prompts only for music; no artist or work named; no audio as an input.
+# One term per line, matched as whole words without regard to case or punctuation. `#` starts a comment.
+# These are EXAMPLES. The list cannot be complete: the developer still reads every prompt before it is rendered.
+
+# composers and artists
+John Williams
+Hans Zimmer
+Howard Shore
+Ennio Morricone
+Basil Poledouris
+Ramin Djawadi
+Bear McCreary
+Nobuo Uematsu
+Koji Kondo
+Koichi Sugiyama
+Yasunori Mitsuda
+Yoko Shimomura
+Motoi Sakuraba
+Michiru Yamane
+Yuzo Koshiro
+Jeremy Soule
+Austin Wintory
+Darren Korb
+Toby Fox
+Enya
+Two Steps From Hell
+Audiomachine
+Wardruna
+Mozart
+Beethoven
+Bach
+Wagner
+Vivaldi
+Carl Orff
+
+# works and franchises: games
+Zelda
+Final Fantasy
+Dragon Quest
+Chrono Trigger
+Secret of Mana
+Fire Emblem
+Castlevania
+Mega Man
+Undertale
+Octopath
+Skyrim
+Elder Scrolls
+Dark Souls
+Elden Ring
+Witcher
+Diablo
+Warcraft
+Baldur's Gate
+Dungeons and Dragons
+Dungeons & Dragons
+
+# works and franchises: film, television, concert
+Lord of the Rings
+The Hobbit
+Game of Thrones
+Star Wars
+Harry Potter
+Conan the Barbarian
+Braveheart
+Gladiator
+Carmina Burana
+
+# generators
+Suno
+Udio
+AIVA
+MusicGen
+Stable Audio
+Riffusion
+Mubert
+Soundraw
+Lyria
+ACE-Step
+ElevenLabs
+
+# music libraries
+Epidemic Sound
+Artlist
+AudioJungle
+Pond5
+Musicbed
+PremiumBeat
+Spitfire Audio

@@ -1,0 +1,50 @@
+{
+ "_comment": "SFX licence allowlist for Heart of Virtue (docs/audio/sfx-pipeline.md#sources-and-the-licence-gate), ported from Metal Clash. Only the developer adds a source, a licence version, a vetted Freesound uploader or the pinned MOSS weights, and only the developer switches a source on (\"enabled\": true). The renderer (tools/audio/sfx_render.py) refuses every layer whose record fails these rules, and every layer from a source that is not enabled (tools/audio/sfx_sources.py). Hard rule: Sonniss or Freesound sample audio, or a spectrogram or any other picture of it, never goes to any AI model or service. This repo is public: originals under audio/sfx_src/ are git-ignored except the sources marked \"originals_in_repo\": true (Kenney CC0 only; keep in step with .gitignore).",
+ "sources": {
+  "own_synth": {"kind": "synth", "enabled": true, "note": "tools/audio/sfx_dsp.py layers (tone, noise, partials, crackle); no record needed"},
+  "kenney": {
+   "kind": "sample",
+   "enabled": true,
+   "originals_in_repo": true,
+   "licences": [{"name": "CC0", "version": "1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en"}],
+   "note": "Kenney audio packs; save the pack's licence file as the snapshot. CC0, so the originals may be committed to this public repo (audio/sfx_src/kenney/)"
+  },
+  "sonniss_gdc": {
+   "kind": "sample",
+   "enabled": true,
+   "_enabled_comment": "switched on by the developer for Heart of Virtue on 2026-12-24 (board decision sfx-sources). Originals stay git-ignored: this repo is public",
+   "licences": [{"name": "Sonniss #GameAudioGDC Bundle License", "version": "2.0", "url": "https://sonniss.com/gdc-bundle-license/", "downloaded_on_or_after": "2026-08-27"}],
+   "required": ["bundle_year"],
+   "note": "fresh downloads only (licence v2.0 covers downloads on or after 2026-08-27); never into an AI tool; never shipped as a pack; originals never committed (git-ignored)"
+  },
+  "freesound": {
+   "kind": "sample",
+   "enabled": true,
+   "_enabled_comment": "switched on by the developer for Heart of Virtue on 2026-12-24 (board decision sfx-sources). Still refused until the developer vets an uploader (vetted_uploaders). Originals stay git-ignored",
+   "licences": [{"name": "CC0", "version": "1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en"}],
+   "api_license_values": ["Creative Commons 0", "http://creativecommons.org/publicdomain/zero/1.0/", "https://creativecommons.org/publicdomain/zero/1.0/"],
+   "texture_only": true,
+   "vetted_uploaders": [],
+   "_vetted_comment": "Add {\"username\": ..., \"vetted\": \"YYYY-MM-DD\", \"note\": ...} only after the reputation check in docs/audio/sfx-pipeline.md (account several years old, many own field recordings with consistent gear, no flags, no recognisable product, film, game, broadcast or music). tools/audio/sfx_add_source.py vet-uploader writes it. Starts empty: the Metal Clash vetting was for that game."
+  },
+  "moss_v2": {
+   "kind": "ai_layer",
+   "enabled": true,
+   "_enabled_comment": "switched on by the developer for Heart of Virtue on 2026-12-24 (board decision sfx-sources). Still refused until the weights are pinned (weights_sha256), and a cue with a MOSS layer does not ship before the public AI disclosure (disclosure_date)",
+   "layer_type": "moss",
+   "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+   "revision": "e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+   "weights_sha256": {},
+   "_weights_comment": "Empty = no MOSS layer passes yet. The developer computes the local file hashes once (sfx_add_source.py pin-moss) and they are pinned here.",
+   "licences": [{"name": "Apache-2.0", "version": "2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0"}],
+   "texture_only": true,
+   "never_alone": true,
+   "never_tier": [1],
+   "disclosure_date": null,
+   "_disclosure_comment": "Set to the date the game's public AI disclosure names the MOSS sound layers. Until then the renderer refuses to install a cue with a MOSS layer into the game (--install) or to pass it in --check; audition renders into reports/sfx/ still work.",
+   "prompt_denylist": ["sonniss", "freesound", "kenney", "boom library", "soundsnap", "splice", "pro sound effects", "bbc", "nintendo", "capcom", "konami", "square enix", "blizzard", "bethesda", "fromsoftware", "star wars", "lightsaber", "zelda", "final fantasy", "dragon quest", "dark souls", "elden ring", "diablo", "warcraft", "skyrim", "elder scrolls", "witcher", "baldur's gate", "dungeons & dragons", "lord of the rings", "game of thrones", "castlevania", "fire emblem", "kingdom come", "assassin's creed"]
+  }
+ },
+ "banned_sources": ["pixabay", "opengameart", "mixkit", "bbc", "bbc_remarc"],
+ "banned_licences": ["CC BY", "CC BY-NC", "CC BY-SA", "CC BY-ND", "CC BY-NC-SA", "CC BY-NC-ND", "Attribution", "Attribution NonCommercial", "Sampling+", "GPL", "LGPL", "OGA-BY", "Pixabay Content License", "Mixkit Sound Effects Free License", "RemArc"]
+}

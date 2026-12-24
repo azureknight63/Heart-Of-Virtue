@@ -95,6 +95,7 @@ GENERATED_PREFIXES = (
     "tools/browser_findings.json",
     "tools/devops-audit-",
     "bugs.json",
+    "reports/",  # asset pipeline renders and audition pages (tools/audio, tools/art); git-ignored
 )
 
 # Template paths: the doc is showing a shape to fill in, not naming a file.

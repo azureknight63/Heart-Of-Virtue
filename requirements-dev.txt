@@ -33,3 +33,6 @@ playwright>=1.49.0
 # script pins the o200k_base encoding by name; a major bump is free to change what
 # that resolves to, which would silently move every number in the token table.
 tiktoken>=0.8.0,<1.0
+
+# Asset pipeline tools (tools/audio, tools/art): DSP and measurement. Tests: python -m pytest tools/audio/tests tools/art/tests -p no:xdist
+numpy>=2.0

@@ -1,0 +1,31 @@
+{
+ "_comment": "Settings of the SFX pipeline (docs/audio/sfx-pipeline.md). Read by tools/audio/sfx_render.py; keys starting with \"_\" are comments. Every number below except format.rate is carried over from Metal Clash (its data/tuning.json audio.sfx_* keys) and has NOT been reviewed for Heart of Virtue: treat them as starting values.",
+ "format": {"rate": 44100, "channels": 1, "bits": 16, "_comment": "Matches the existing files in frontend/public/assets/sounds/sfx/ (44.1 kHz mono 16-bit). rate must equal RATE in tools/audio/sfx_dsp.py; the renderer refuses to run if it does not."},
+ "peak_max_dbfs": -1,
+ "level_window_ms": 50,
+ "level_tolerance_db": 1,
+ "onset_max_ms": 5,
+ "warning_band_hz": [1200, 4000],
+ "warning_band_share_pct": 60,
+ "_level_comment": "peak_max_dbfs: highest sample peak of a rendered file. level_window_ms: a file's level is the highest RMS over any window this long (integrated loudness needs 400 ms, longer than most effects). level_tolerance_db: allowed distance of a file's level from its target. onset_max_ms: the sound starts (first sample within 30 dB of the peak) this soon after the file starts. warning_band_hz and warning_band_share_pct: a tier 1 warning signal keeps at least this share of its energy in this band (a cue marked \"physical\": true in its recipe is not held to it).",
+ "tiers": {
+  "_comment": "Mix tiers for Heart of Virtue. 1 = warnings the player must never miss (low health, error): loudest, and their pitch never varies between takes (the renderer refuses pitch_semi other than 0). 2 = combat hits and actions. 3 = UI, movement and ambient ticks: audible but below tiers 1 and 2. level_dbfs is the short-window level target; length_max_s the longest one-shot file.",
+  "1": {"level_dbfs": -8, "length_max_s": 3},
+  "2": {"level_dbfs": -10, "length_max_s": 1.5},
+  "3": {"level_dbfs": -16, "length_max_s": 1.5}
+ },
+ "far": {
+  "_comment": "Settings of a derived \"_far\" version (a cue with \"far_of\": parent): low-pass, more echo, and the parent's level target plus gain_db. No Heart of Virtue cue uses one yet.",
+  "lowpass_hz": 2500,
+  "gain_db": -6,
+  "echo_delay_ms": 64,
+  "echo_feedback": 0.35,
+  "echo_mix": 0.3
+ },
+ "cues": {
+  "_comment": "cue name -> {\"tier\": 1|2|3, \"volume_db\": optional}. The cue name is the file name the game plays (frontend/public/assets/sounds/sfx/<cue>.wav). The web client has no per-cue volume, so volume_db is baked into the file: the level target is the tier's level_dbfs plus volume_db. A recipe cue that is not listed here is refused.",
+  "chest_open": {"tier": 3},
+  "coin_gain": {"tier": 3},
+  "door_open": {"tier": 3}
+ }
+}
